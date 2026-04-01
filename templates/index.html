@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{{ c.name }} — {{ c.title }}" />
+  <title>{{ c.name }}</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family={{ c.theme.font_google }}&display=swap" rel="stylesheet" />
+
+  <!-- スタイルシート -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body>
+
+  <!-- ========== ナビゲーション ========== -->
+  <nav class="nav" id="navbar">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo">{{ c.name }}</a>
+      <ul class="nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Works</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav__burger" id="burger" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- モバイルメニュー -->
+    <div class="nav__mobile" id="mobile-menu">
+      <a href="#about"    onclick="closeMenu()">About</a>
+      <a href="#projects" onclick="closeMenu()">Works</a>
+      <a href="#timeline" onclick="closeMenu()">Timeline</a>
+      <a href="#contact"  onclick="closeMenu()">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ========== HEROセクション ========== -->
+    <section class="hero" id="hero">
+      <div class="hero__noise"></div>
+      <div class="hero__content">
+        <div class="hero__tag">Portfolio</div>
+
+        <!-- アバター -->
+        <div class="hero__avatar">
+          {% if c.avatar_image %}
+            <img src="{{ url_for('static', filename=c.avatar_image) }}" alt="{{ c.name }}" />
+          {% else %}
+            <span>{{ c.avatar_initials }}</span>
+          {% endif %}
+        </div>
+
+        <h1 class="hero__name">{{ c.name }}</h1>
+        <p class="hero__title">{{ c.title }}</p>
+        <p class="hero__tagline">{{ c.tagline }}</p>
+
+        <!-- SNSリンク -->
+        <div class="hero__links">
+          {% if c.links.github %}
+            <a href="{{ c.links.github }}" target="_blank" rel="noopener" class="hero__link-btn">GitHub</a>
+          {% endif %}
+          {% if c.links.twitter %}
+            <a href="{{ c.links.twitter }}" target="_blank" rel="noopener" class="hero__link-btn">Twitter / X</a>
+          {% endif %}
+          {% if c.links.linkedin %}
+            <a href="{{ c.links.linkedin }}" target="_blank" rel="noopener" class="hero__link-btn">LinkedIn</a>
+          {% endif %}
+        </div>
+
+        <a href="#about" class="hero__scroll">↓ scroll</a>
+      </div>
+
+      <!-- デコレーション用グリッド -->
+      <div class="hero__grid"></div>
+    </section>
+
+    <!-- ========== ABOUTセクション ========== -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__heading">About <span class="accent">Me</span></h2>
+
+        <div class="about__grid">
+          <!-- 自己紹介文 -->
+          <div class="about__bio">
+            <p>{{ c.bio }}</p>
+          </div>
+
+          <!-- スキルバー -->
+          <div class="about__skills">
+            <h3 class="about__skills-title">Skills</h3>
+            {% for skill in c.skills %}
+            <div class="skill">
+              <div class="skill__header">
+                <span class="skill__name">{{ skill.name }}</span>
+                <span class="skill__level">{{ skill.level }}%</span>
+              </div>
+              <div class="skill__bar">
+                <div class="skill__fill" data-width="{{ skill.level }}"></div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTSセクション ========== -->
+    <section class="section section--dark" id="projects">
+      <div class="container">
+        <h2 class="section__heading">My <span class="accent">Works</span></h2>
+
+        <div class="projects__grid">
+          {% for project in c.projects %}
+          <article class="project-card">
+            <!-- ステータスバッジ -->
+            <div class="project-card__status project-card__status--{{ project.status }}">
+              {{ project.status }}
+            </div>
+
+            <h3 class="project-card__title">{{ project.title }}</h3>
+            <p class="project-card__desc">{{ project.description }}</p>
+
+            <!-- タグ -->
+            <div class="project-card__tags">
+              {% for tag in project.tags %}
+              <span class="tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+
+            <!-- リンク -->
+            {% if project.url %}
+            <a href="{{ project.url }}" target="_blank" rel="noopener" class="project-card__link">
+              View →
+            </a>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TIMELINEセクション ========== -->
+    <section class="section" id="timeline">
+      <div class="container">
+        <h2 class="section__heading">Time<span class="accent">line</span></h2>
+
+        <div class="timeline">
+          {% for item in c.timeline %}
+          <div class="timeline__item">
+            <div class="timeline__year">{{ item.year }}</div>
+            <div class="timeline__dot"></div>
+            <div class="timeline__content">
+              <h3 class="timeline__event">{{ item.event }}</h3>
+              {% if item.detail %}
+              <p class="timeline__detail">{{ item.detail }}</p>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACTセクション ========== -->
+    <section class="section section--dark" id="contact">
+      <div class="container contact">
+        <h2 class="section__heading">Get in <span class="accent">Touch</span></h2>
+        <p class="contact__sub">気軽に連絡してください。</p>
+
+        <div class="contact__links">
+          {% if c.links.email %}
+          <a href="mailto:{{ c.links.email }}" class="contact__btn">
+            ✉ {{ c.links.email }}
+          </a>
+          {% endif %}
+          {% if c.links.github %}
+          <a href="{{ c.links.github }}" target="_blank" rel="noopener" class="contact__btn contact__btn--outline">
+            GitHub
+          </a>
+          {% endif %}
+          {% if c.links.twitter %}
+          <a href="{{ c.links.twitter }}" target="_blank" rel="noopener" class="contact__btn contact__btn--outline">
+            Twitter / X
+          </a>
+          {% endif %}
+          {% if c.links.linkedin %}
+          <a href="{{ c.links.linkedin }}" target="_blank" rel="noopener" class="contact__btn contact__btn--outline">
+            LinkedIn
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== フッター ========== -->
+  <footer class="footer">
+    <p>© 2025 {{ c.name }}. Made with Python & Flask.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

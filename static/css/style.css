@@ -1,0 +1,583 @@
+/* ============================================================
+   style.css — ポートフォリオサイト スタイルシート
+   デザインを変えたい場合は CSS変数（:root）を編集してください
+   ============================================================ */
+
+/* ---------- CSS変数（テーマ設定） ---------- */
+:root {
+  --accent:       #6C63FF;       /* メインカラー */
+  --accent-glow:  #6C63FF44;    /* アクセントの光彩 */
+  --bg:           #0A0A0F;       /* 背景色（ダーク） */
+  --bg-surface:   #111118;       /* カード背景 */
+  --bg-muted:     #1A1A26;       /* 薄いカード背景 */
+  --text:         #F0F0FF;       /* 主テキスト */
+  --text-muted:   #8888AA;       /* サブテキスト */
+  --border:       #2A2A3A;       /* ボーダー色 */
+  --radius:       14px;          /* 角丸 */
+  --radius-sm:    8px;
+  --font-main:    'Space Grotesk', 'Noto Sans JP', sans-serif;
+  --nav-h:        64px;          /* ナビゲーションの高さ */
+  --max-w:        1100px;        /* コンテンツ最大幅 */
+}
+
+/* ---------- リセット & ベース ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* ---------- ユーティリティ ---------- */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.accent { color: var(--accent); }
+
+/* ============================================================
+   ナビゲーション
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 100;
+  transition: background 0.3s, backdrop-filter 0.3s;
+}
+
+.nav.scrolled {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.nav__links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav__links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.nav__links a:hover { color: var(--text); }
+
+/* ハンバーガーボタン（モバイル用） */
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav__burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.3s;
+}
+
+.nav__mobile {
+  display: none;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  padding: 16px 24px;
+  gap: 16px;
+}
+
+.nav__mobile a {
+  font-size: 16px;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+
+.nav__mobile.open { display: flex; }
+
+/* ============================================================
+   HEROセクション
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  padding: 120px 24px 80px;
+}
+
+/* ノイズテクスチャ風の装飾 */
+.hero__noise {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(108, 99, 255, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(108, 99, 255, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* グリッド装飾 */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.25;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero__tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent-glow);
+  border-radius: 999px;
+  padding: 4px 16px;
+}
+
+/* アバター */
+.hero__avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--bg-muted);
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  overflow: hidden;
+  box-shadow: 0 0 24px var(--accent-glow);
+  margin-bottom: 8px;
+}
+
+.hero__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__name {
+  font-size: clamp(36px, 7vw, 72px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+
+.hero__title {
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.hero__tagline {
+  font-size: 18px;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.hero__link-btn {
+  padding: 10px 22px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  background: transparent;
+}
+
+.hero__link-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.hero__scroll {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+/* ============================================================
+   共通セクション
+   ============================================================ */
+.section {
+  padding: 100px 0;
+}
+
+.section--dark {
+  background: var(--bg-surface);
+}
+
+.section__heading {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 56px;
+}
+
+/* ============================================================
+   ABOUTセクション
+   ============================================================ */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about__bio {
+  font-size: 17px;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+.about__skills-title {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+/* スキルバー */
+.skill { margin-bottom: 20px; }
+
+.skill__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.skill__name { font-size: 14px; font-weight: 500; }
+.skill__level { font-size: 13px; color: var(--text-muted); }
+
+.skill__bar {
+  height: 4px;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.skill__fill {
+  height: 100%;
+  width: 0;           /* JSでアニメーション付与 */
+  background: linear-gradient(90deg, var(--accent), #a29bfe);
+  border-radius: 999px;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   PROJECTSセクション
+   ============================================================ */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* ステータスバッジ */
+.project-card__status {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+
+.project-card__status--完成 {
+  background: rgba(0, 200, 150, 0.15);
+  color: #00c896;
+}
+
+.project-card__status--開発中 {
+  background: rgba(255, 200, 0, 0.15);
+  color: #ffca00;
+}
+
+.project-card__status--アイデア {
+  background: rgba(108, 99, 255, 0.15);
+  color: var(--accent);
+}
+
+.project-card__title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.project-card__desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  flex: 1;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px 10px;
+  color: var(--text-muted);
+}
+
+.project-card__link {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: letter-spacing 0.2s;
+}
+
+.project-card__link:hover { letter-spacing: 1px; }
+
+/* ============================================================
+   TIMELINEセクション
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding-left: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 縦線 */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 100px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: 0 0 48px 32px;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.timeline__item.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline__year {
+  position: absolute;
+  left: -120px;
+  top: 4px;
+  width: 80px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.timeline__dot {
+  position: absolute;
+  left: -5px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.timeline__event {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.timeline__detail {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   CONTACTセクション
+   ============================================================ */
+.contact {
+  text-align: center;
+}
+
+.contact__sub {
+  font-size: 17px;
+  color: var(--text-muted);
+  margin-top: -36px;
+  margin-bottom: 40px;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.contact__btn {
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.contact__btn:hover { opacity: 0.85; transform: scale(1.03); }
+
+.contact__btn--outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.contact__btn--outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================================================
+   フッター
+   ============================================================ */
+.footer {
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   レスポンシブ（スマートフォン対応）
+   ============================================================ */
+@media (max-width: 768px) {
+  .nav__links { display: none; }
+  .nav__burger { display: flex; }
+
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .timeline {
+    padding-left: 60px;
+  }
+
+  .timeline::before { left: 40px; }
+
+  .timeline__year {
+    left: -60px;
+    width: 50px;
+    font-size: 11px;
+  }
+}
